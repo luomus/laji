@@ -256,7 +256,7 @@ export class ImporterComponent implements OnInit, OnDestroy {
 
         this.form = form!;
         const combineOptions = this.excelToolService.getCombineOptions(form!);
-        const isCsv = this.spreadSheetService.csvTypes().includes(this.mimeType!);
+        const isCsv = this.spreadSheetService.csvTypes().some(type => this.mimeType!.includes(type));
         const {data, errors} = this.spreadSheetService.loadSheet(this.bstr, {
           cellDates: !isCsv,
           raw: isCsv

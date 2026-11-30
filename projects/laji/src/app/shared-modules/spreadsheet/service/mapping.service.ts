@@ -319,9 +319,9 @@ export class MappingService {
   }
 
   mapDateOptionalTime(value: unknown): string {
-    if (typeof value === 'string' && value.match(/^[0-9-.]+[\s,T]*[0-9-.:+Z]*$/)) {
+    if (typeof value === 'string' && value.match(/^[0-9-.\/]+[\s,T]*[0-9-.:+Z]*$/)) {
       const parts = value.split(/[\s,T]+/);
-      const dateParts = parts[0].split(/[.\-]/);
+      const dateParts = parts[0].split(/[.\-\/]/);
       if (dateParts.length === 3) {
         if (dateParts[0].length === 4) {
           parts[0] = dateParts.map(v => Util.addLeadingZero(v)).join('-');
