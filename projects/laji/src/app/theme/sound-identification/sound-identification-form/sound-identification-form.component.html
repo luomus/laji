@@ -62,10 +62,10 @@
 </div>
 
 <div class="form-group">
-  <p>
+  <div>
     {{ 'theme.soundIdentification.fileInput' | translate }}
     <laji-info [html]="'theme.soundIdentification.file.info' | translate" [showOnHover]="true"></laji-info>
-  </p>
+  </div>
   <input #fileInput class="form-control" type="file" style="height: auto" (change)="onFileInput($event)">
 </div>
 
