@@ -580,7 +580,7 @@
   "haseka.submissions.use": "Käytä",
   "haseka.submissions.view": "Näytä",
   "haseka.template.loadError": "Esitäytettyjen lomakkeiden lataus epäonnistui. Yritä hetken kuluttua uudelleen.",
-  "haseka.templates.intro": "Voit luoda uusia esitäytettyjä lomakkeita \"Omat havaintoeräni\" sivulta. Valitse havaintoerä josta haluat luoda esitäytetyn lomakkeen ja paina \"Tallenna esitäytetyksi lomakkeeksi\" -painiketta.",
+  "haseka.templates.intro": "Voit luoda uusia esitäytettyjä lomakkeita ottamalla pohjaksi aiemmin tallentamasi havaintoerän: Valitse haluamasi havaintoerä “Omat havaintoeräni” sivulta. Paina “Näytä” -nappia. Paina “Tallenna esitäytetyksi lomakkeeksi” -nappia.",
   "haseka.templates.title": "Esitäytetyt lomakkeet",
   "haseka.terms": "Käyttöehdot",
   "haseka.terms.mobileFormDismiss": "Hyväksy ja kirjaa havaintoja",
