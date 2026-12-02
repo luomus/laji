@@ -8,7 +8,7 @@ node {
     stage('Build embedded') {
       milestone()
       sh 'rm -rf dist'
-      sh 'npm run --silent build:embedded'
+      sh 'NG_BUILD_MAX_WORKERS=2 npm run --silent build:embedded'
       sh 'pre-compress-web-assets dist/browser'
       sh 'tar -cvzf embedded.tar.gz --strip-components=1 dist/browser'
     }
