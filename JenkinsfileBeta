@@ -15,7 +15,7 @@ node {
     stage('Build beta') {
       milestone()
       sh 'rm -rf dist'
-      sh 'NG_BUILD_MAX_WORKERS=2 npm run build:ssr:beta -- --verbose'
+      sh 'NG_BUILD_MAX_WORKERS=2 npm run build:ssr:beta'
       sh 'pre-compress-web-assets dist/browser'
       sh 'npm prune --silent --production'
       sh 'tar -cvzf beta.tar.gz --strip-components=1 dist node_modules'
