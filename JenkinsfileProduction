@@ -15,7 +15,7 @@ node {
     stage('Build production') {
       milestone()
       sh 'rm -rf dist'
-      sh 'npm run --silent build:ssr:prod'
+      sh 'NG_BUILD_MAX_WORKERS=2 npm run --silent build:ssr:prod'
       sh 'cp -f projects/laji/src/robots.allow.txt dist/browser/robots.txt'
       sh 'pre-compress-web-assets dist/browser'
       sh 'npm prune --silent --production'
