@@ -31,6 +31,12 @@
       @if (aboutData$ | async; as data) {
         <laji-project-form-terms [modal]="true" dismissLabel="haseka.terms.mobileFormDismiss"></laji-project-form-terms>
         <laji-project-form-header [form]="data.form" [description]="data.form.description" lajiFormOption="description logo title options.hideTES options.newObservationLabel"></laji-project-form-header>
+        @if (savedDocumentID) {
+          <div class="mb-3">
+            <span>{{ 'project-form.mobile-non-logged-thanks-for-submit' | translate }}</span>
+            <a [href]="'http://tun.fi/' + savedDocumentID" target="_blank" rel="noopener noreferrer">{{ 'https://tun.fi/' + savedDocumentID }}</a>
+          </div>
+        }
         @if (data.form.options?.openForm || data.loggedIn) {
           <button type="button"
             class="btn btn-md btn-primary btn use-button"

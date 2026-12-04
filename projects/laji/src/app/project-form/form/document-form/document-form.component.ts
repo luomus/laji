@@ -125,7 +125,7 @@ export class DocumentFormComponent implements OnInit, OnDestroy {
     });
   }
 
-  successNavigation() {
+  successNavigation(documentID: string) {
     if (this.vm.form.options?.simple) {
       this.router.navigate(this.localizeRouterService.translateRoute([this.vm.form.category ? '/save-observations' : '/vihko']));
     } else if (this.vm.form.options?.resultServiceType) {
@@ -133,14 +133,15 @@ export class DocumentFormComponent implements OnInit, OnDestroy {
         this.router.navigate(['./stats'], {relativeTo: projectRoute});
       });
     } else {
-      this.browserService.goBack(() => {
         this.projectFormService.getProjectRootRoute$(this.route).pipe(take(1)).subscribe(projectRoute => {
-          const page = this.vm.form.options?.mobile
-            ? 'about'
-            : 'submissions';
-          this.router.navigate([`./${page}`], {relativeTo: projectRoute});
+          if (this.vm.form.options?.mobile) {
+            this.router.navigate(['./about'], { relativeTo: projectRoute, state: { documentID } });
+          } else {
+            this.browserService.goBack(() => {
+              this.router.navigate(['./submissions'], { relativeTo: projectRoute } );
+            });
+          }
         });
-      });
     }
   }
 
@@ -244,14 +245,14 @@ export class DocumentFormComponent implements OnInit, OnDestroy {
   saveDocument(document: Document) {
     this.lajiForm.block();
     this.saving = true;
-    this.documentFormFacade.save({...document, publicityRestrictions: this.publicityRestrictions}).subscribe(() => {
+    this.documentFormFacade.save({...document, publicityRestrictions: this.publicityRestrictions}).subscribe(savedDocument => {
       this.lajiForm.unBlock();
       this.saving = false;
       this.toastsService.showSuccess(this.getMessage(
           this.publicityRestrictions === 'MZ.publicityRestrictionsPrivate' ? 'success-temp' : 'success',
          this.translate.instant('haseka.form.success')
       ));
-      this.successNavigation();
+      this.successNavigation(savedDocument.id!);
     }, (e) => {
       this.lajiForm.unBlock();
       this.saving = false;
@@ -267,25 +268,22 @@ export class DocumentFormComponent implements OnInit, OnDestroy {
   saveDocumentFromLocalStorage() {
     this.userService.user$.pipe(
       take(1),
-      switchMap(person => {
-        if (!this.formPersistentState) { return of(null); }
-        return this.documentFormFacade.save({
-          ...this.formPersistentState,
+      switchMap(person => this.documentFormFacade.save({
+          ...this.formPersistentState!,
           publicityRestrictions: this.publicityRestrictions,
           gatheringEvent: {
-            ...this.formPersistentState.gatheringEvent,
+            ...this.formPersistentState!.gatheringEvent,
             leg: person?.id ? [person.id] : undefined
           }
-        });
-      })
-    ).subscribe(() => {
+        }))
+    ).subscribe(doc => {
       this.formPersistentState = undefined;
       this.documentFormFacade.clearUnlinkedTmpDocsSub();
       this.toastsService.showSuccess(this.getMessage(
         this.publicityRestrictions === 'MZ.publicityRestrictionsPrivate' ? 'success-temp' : 'success',
        this.translate.instant('haseka.form.success')
       ));
-      this.successNavigation();
+      this.successNavigation(doc.id!);
     });
   }
 
