@@ -25,6 +25,7 @@
     "start:label-designer-electron": "ng serve label-designer-electron --host 0.0.0.0",
     "start:bsg": "cross-env DOTENV_CONFIG_PATH=.env.bsg npm run ng-high-memory -- serve bsg --configuration=local --host 0.0.0.0 --port 3000",
     "build:label-designer": "ng build label-designer --configuration production",
+    "build:label-designer:watch": "ng build label-designer --configuration production --watch",
     "build:prod": "npm run ng-high-memory -- build laji --configuration=production --base-href https://laji.fi/ && npm run generate:build-id",
     "build:local": "npm run ng-high-memory -- build laji --configuration=local --base-href http://localhost:3000/ && npm run generate:build-id",
     "build:local-beta": "npm run ng-high-memory -- build laji --configuration=local-beta --base-href http://localhost:3000/ && npm run generate:build-id",
