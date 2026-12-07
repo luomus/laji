@@ -1,4 +1,4 @@
-import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs';
+import { debounceTime, distinctUntilChanged, map, switchMap } from 'rxjs';
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import { ObservationFormQuery } from './observation-form-query.interface';
 import { WarehouseQueryInterface, WarehouseTimeQueryInterface } from '../../shared/model/WarehouseQueryInterface';
@@ -132,7 +132,10 @@ export class ObservationFormComponent implements OnInit, OnDestroy {
     this.dataSource = this.dataSource.pipe(
       distinctUntilChanged(),
       switchMap((token: string) => this.observationFacade.taxaAutocomplete(token, this.formQuery.informalTaxonGroupId, 10)),
-      switchMap((taxa: any[]) => this.taxonAutocompleteService.getInfo(taxa, this.formQuery.taxon)),
+      map(taxa => taxa.map(taxon => ({
+        ...taxon,
+        autocompleteSelectedName: this.taxonAutocompleteService.getAutocompleteSelectedName(taxon)
+      }))),
       switchMap((data) => {
         if (this.formQuery.taxon) {
           return ObservableOf(data);

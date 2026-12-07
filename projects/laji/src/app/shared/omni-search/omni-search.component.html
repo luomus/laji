@@ -18,8 +18,9 @@
             @for (taxon of taxa; track taxon; let i = $index) {
               <div
                 [ngClass]="{active: i === active, link: i !== active}"
-                [innerHTML]="taxon.autocompleteDisplayName"
-                (click)="activate(i)">
+                (click)="activate(i)"
+              >
+                <laji-autocomplete-display-name [taxon]="taxon" [search]="search"></laji-autocomplete-display-name>
               </div>
             }
           </div>

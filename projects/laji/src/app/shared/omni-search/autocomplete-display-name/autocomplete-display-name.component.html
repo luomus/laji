@@ -1,0 +1,104 @@
+@switch (nameType) {
+  @case ('MX.scientificName') {
+    <ng-container *ngTemplateOutlet="scientificNameTemplate"></ng-container>
+  }
+  @case ('MX.birdlifeCode') {
+    <ng-container *ngTemplateOutlet="euringCodeTemplate"></ng-container>
+  }
+  @case ('MX.euringCode') {
+    <ng-container *ngTemplateOutlet="euringCodeTemplate"></ng-container>
+  }
+  @case ('MX.vernacularName') {
+    <ng-container *ngTemplateOutlet="vernacularNameTemplate"></ng-container>
+  }
+  @case ('MX.alternativeVernacularName') {
+    <ng-container *ngTemplateOutlet="tradeNameTemplate"></ng-container>
+  }
+  @case ('MX.obsoleteVernacularName') {
+    <ng-container *ngTemplateOutlet="tradeNameTemplate"></ng-container>
+  }
+  @case ('MX.tradeName') {
+    <ng-container *ngTemplateOutlet="tradeNameTemplate"></ng-container>
+  }
+  @case ('MX.colloquialVernacularName') {
+    <ng-container *ngTemplateOutlet="colloquialVernacularNameTemplate"></ng-container>
+  }
+  @default {
+    <span><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+    <span class="taxon-second-element"> <ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: matchingNameSegments }"></ng-container></span>
+    <ng-container *ngTemplateOutlet="iconsTemplate"></ng-container>
+  }
+}
+
+<ng-template #scientificNameTemplate>
+  <span><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+  <ng-container *ngTemplateOutlet="iconsTemplate"></ng-container>
+</ng-template>
+
+<ng-template #euringCodeTemplate>
+  <span><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: matchingNameSegments }"></ng-container></span>
+  <span class="taxon-second-element"> - <ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+  <ng-container *ngTemplateOutlet="iconsTemplate"></ng-container>
+</ng-template>
+
+<ng-template #vernacularNameTemplate>
+  @if (vernacularName) {
+    <span><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: vernacularNameSegments }"></ng-container></span>
+    <span class="taxon-second-element"> - <ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+  } @else {
+    <span><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+    <span class="taxon-second-element"> - <ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: matchingNameSegments }"></ng-container></span>
+  }
+  <ng-container *ngTemplateOutlet="iconsTemplate"></ng-container>
+</ng-template>
+
+<ng-template #tradeNameTemplate>
+  @if (vernacularName) {
+    <span><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: vernacularNameSegments }"></ng-container></span>
+    <span class="taxon-second-element"> - (<ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: matchingNameSegments }"></ng-container>) - </span>
+    <span class="taxon-third-element"><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+  } @else {
+    <span><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+    <span class="taxon-second-element"> (<ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: matchingNameSegments }"></ng-container>) - </span>
+    <span class="taxon-third-element"><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+  }
+  <ng-container *ngTemplateOutlet="iconsTemplate"></ng-container>
+</ng-template>
+
+<ng-template #colloquialVernacularNameTemplate>
+  @if (vernacularName) {
+    <span><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: vernacularNameSegments }"></ng-container></span>
+    <span class="taxon-second-element"> - <ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+    <span class="taxon-third-element"> (<ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: matchingNameSegments }"></ng-container>) </span>
+  } @else {
+    <span><ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: scientificNameSegments, italic: taxon?.cursiveName }"></ng-container></span>
+    <span class="taxon-second-element"> (<ng-container *ngTemplateOutlet="highlightedName; context: { $implicit: matchingNameSegments }"></ng-container>)</span>
+  }
+  <ng-container *ngTemplateOutlet="iconsTemplate"></ng-container>
+</ng-template>
+
+<ng-template #highlightedName let-segments let-italic="italic">
+  <span [style.font-style]="italic ? 'italic' : null">@for (segment of segments; track $index) {
+    @if (segment.bold) {<b>{{ segment.text }}</b>} @else {<ng-container>{{ segment.text }}</ng-container>}
+  }</span>
+</ng-template>
+
+<ng-template #iconsTemplate>
+  <span class="flag-taxonRank">
+    @if (taxonRank) {
+      ({{ taxonRank | label }})
+    }
+    <span class="container-flag-taxonRank">
+      <span class="taxon-groups">
+        <span class="container-taxon-group informal-group-image" [ngClass]="informalTaxonGroupClasses"></span>
+      </span>
+      @if (isFinnish) {
+        <span class="autocomplete-small-flag finnish-flag"></span>
+      } @else if (isGbif) {
+        <span class="autocomplete-small-flag no-border gbif-icon"></span>
+      } @else {
+        <span class="autocomplete-small-flag no-border"></span>
+      }
+    </span>
+  </span>
+</ng-template>
