@@ -1,3 +1,4 @@
+@use 'sass:map';
 @use 'vars' as *;
 
 .omni-search {
@@ -76,6 +77,25 @@ input::placeholder {
 .informal-group-image {
   width: 50px;
   height: 50px;
+}
+
+@media (width < map.get($breakpoints, "sm")) {
+  .omni-search-results {
+    display: block;
+    padding: $sp-3 $sp-4;
+  }
+
+  .taxon-matches {
+    max-width: none;
+  }
+
+  .taxon-matches ::ng-deep .taxon-second-element {
+    display: inline;
+  }
+
+  .taxon-match {
+    padding: $sp-3 $sp-4;
+  }
 }
 
 .omni-search:after {
