@@ -296,5 +296,5 @@ export interface IInfoWindow {
   title?: string;
   content: string | TemplateRef<any>;
   actions?: TemplateRef<any>;
-  actionTypes?: 'ok'|'yesNo'|'close';
+  actionTypes?: 'ok'|'yesNo'|'cancel';
 }
