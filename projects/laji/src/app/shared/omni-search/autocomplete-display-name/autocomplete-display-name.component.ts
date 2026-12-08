@@ -48,11 +48,11 @@ export class AutocompleteDisplayNameComponent implements OnChanges {
       this.vernacularNameSegments = highlightName(this.vernacularName, this.search);
       this.matchingNameSegments = highlightName(this.matchingName, this.search);
 
-      this.informalTaxonGroups = this.taxon['informalGroups'] || [];
+      this.informalTaxonGroups = this.taxon.informalGroups || [];
       this.informalTaxonGroupClasses = this.informalTaxonGroups.map(group => group.id);
       this.taxonRank = this.taxon.taxonRank;
-      this.isFinnish = this.taxon['finnish'];
-      this.isGbif = this.taxon['checklist'] === 'MR.2';
+      this.isFinnish = this.taxon.finnish;
+      this.isGbif = this.taxon.checklist === 'MR.2';
     }
   }
 }
