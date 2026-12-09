@@ -2328,6 +2328,7 @@
   "taxonomy.referenceSequences.specimenId": "Näyte ID",
   "taxonomy.referenceSequences.locus": "Lokus",
   "taxonomy.referenceSequences.taxonId": "Taksoni ID",
+  "taxonomy.referenceSequences.sequenceID": "Sekvenssi ID",
   "taxonomy.referenceSequences.download": "Lataa referenssisekvenssit",
   "taxonomy.referenceSequences.download.fileName": "referenssisekvenssit",
   "observation.form.onlyHasReferenceSequences": "On referenssisekvenssejä",
