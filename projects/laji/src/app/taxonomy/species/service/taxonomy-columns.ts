@@ -42,14 +42,14 @@ export class TaxonomyColumns {
     {
       name: 'synonymNames',
       label: 'taxonomy.synonyms',
-      selectField: '*.scientificName,*.scientificNameAuthorship,*.cursiveName',
+      selectField: '*.scientificName,*.scientificNameLabel,*.scientificNameAuthorship,*.cursiveName',
       cellTemplate: 'synonyms',
       width: 200
     },
     {
       name: 'misappliedListNames',
       label: 'taxonomy.misappliedNames',
-      selectField: '*.scientificName,*.scientificNameAuthorship,*.cursiveName',
+      selectField: '*.scientificName,*.scientificNameLabel,*.scientificNameAuthorship,*.cursiveName',
       cellTemplate: 'misappliedNames',
       width: 200
     },
@@ -196,7 +196,7 @@ export class TaxonomyColumns {
         name: 'parent.' + parent + '.scientificName',
         prop: 'parent.' + parent,
         label: ['MX.' + parent, 'MX.scientificName'],
-        selectField: ['parent.' + parent + '.scientificName', 'parent.' + parent + '.cursiveName', 'parent.' + parent + '.id'],
+        selectField: ['parent.' + parent + '.scientificName', 'parent.' + parent + '.scientificNameLabel', 'parent.' + parent + '.id'],
         cellTemplate: 'scientificName',
         headerTemplate: 'labelHeader'
       });
