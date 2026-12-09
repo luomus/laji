@@ -57,7 +57,7 @@ export class LabelDesignerComponent implements OnInit, OnDestroy {
   /**
    * @internal
    */
-  version = '18.0.0';
+  version = '19.1.0';
 
   /**
    * @internal
