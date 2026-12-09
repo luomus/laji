@@ -94,5 +94,13 @@
       <option value="contentSuffix" [selected]="field.styleAppliesTo === 'contentSuffix'">{{ 'Value and suffix' | translate }}</option>
       <option value="prefixSuffix" [selected]="field.styleAppliesTo === 'prefixSuffix'">{{ 'Prefix and suffix' | translate }}</option>
     </select>
+    <div class="condition-settings">
+      <h4>{{ 'Show field when' | translate }}</h4>
+      <ll-condition-settings
+        [condition]="field.displayCondition"
+        [availableFields]="availableFields"
+        (conditionChange)="conditionChanged($event)"
+      ></ll-condition-settings>
+    </div>
   </div>
 }

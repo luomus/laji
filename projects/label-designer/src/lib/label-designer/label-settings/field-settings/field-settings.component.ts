@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, EventEmitter, Input, Output } from '@angular/core';
-import { FieldType, ILabelField } from '../../../label-designer.interface';
+import { FieldType, ILabelCondition, ILabelField } from '../../../label-designer.interface';
 
 /**
  * @internal
@@ -14,6 +14,7 @@ import { FieldType, ILabelField } from '../../../label-designer.interface';
 export class FieldSettingsComponent {
 
   @Input() field!: ILabelField;
+  @Input() availableFields: ILabelField[] = [];
   @Input() allowDelete?: boolean;
   @Output() fieldChange = new EventEmitter<ILabelField>();
   @Output() fieldRemove = new EventEmitter<void>();
@@ -74,5 +75,9 @@ export class FieldSettingsComponent {
   userInput(event: Event, place: keyof ILabelField) {
     const element = event.target as HTMLInputElement;
     this.change(element.value.replace(/ /g, '&nbsp;'), place);
+  }
+
+  conditionChanged(condition: ILabelCondition | undefined) {
+    this.change(condition, 'displayCondition');
   }
 }

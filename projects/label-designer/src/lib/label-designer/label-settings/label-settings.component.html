@@ -47,7 +47,7 @@
         <div class="field-item-drag-handle" cdkDragHandle>
           <ll-icon type="drag-handle"></ll-icon>
         </div>
-        <ll-field-settings [allowDelete]="canDelete" [field]="field" (fieldChange)="fieldUpdate($event, i)" (fieldRemove)="fieldRemove(i)"></ll-field-settings>
+        <ll-field-settings [allowDelete]="canDelete" [availableFields]="availableFields" [field]="field" (fieldChange)="fieldUpdate($event, i)" (fieldRemove)="fieldRemove(i)"></ll-field-settings>
       </div>
     }
   </div>

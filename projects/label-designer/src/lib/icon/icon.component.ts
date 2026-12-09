@@ -18,7 +18,7 @@ const ICON_SIZE = 24;
 export class IconComponent {
   _size = ICON_SIZE;
   /* eslint-disable max-len */
-  @Input({ required: true }) type!: 'close'|'drag-handle'|'logo'|'check'|'undo'|'redo'|'move'|'left'|'right'|'align-center'|'align-left'|'align-right'|'font-italic'|'font-bold'|'font-underline'|'save'|'load'|'up'|'down'|'edit'|'resize'|'refresh';
+  @Input({ required: true }) type!: 'close'|'drag-handle'|'logo'|'check'|'undo'|'redo'|'move'|'left'|'right'|'align-center'|'align-left'|'align-right'|'font-italic'|'font-bold'|'font-underline'|'save'|'load'|'up'|'down'|'edit'|'resize'|'refresh'|'add';
 
   @HostBinding('style.height.px') height = ICON_SIZE;
   @HostBinding('style.width.px') width = ICON_SIZE;

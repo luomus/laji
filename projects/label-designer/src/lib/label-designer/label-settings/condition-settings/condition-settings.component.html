@@ -1,0 +1,72 @@
+@if (condition?.rules?.length) {
+  <div>
+    <span>
+      {{ 'Match' | translate }}:
+    </span>
+    <select
+      class="form-control"
+      [value]="condition!.operator"
+      (change)="updateOperator($any($event.target).value)"
+    >
+      <option value="and">{{ 'All conditions' | translate }}</option>
+      <option value="or">{{ 'Any condition' | translate }}</option>
+    </select>
+  </div>
+  @for (rule of condition!.rules; track $index; let i = $index) {
+    <div class="row-with-delete">
+      <div class="condition-rule">
+        <select
+          class="form-control"
+          [ngModel]="rule.field"
+          (ngModelChange)="updateRuleField(i, $event)"
+        >
+          @for (field of allFields; track field.field) {
+            <option [value]="field.field">{{ field.label }}</option>
+          }
+        </select>
+        <select
+          class="form-control"
+          [value]="rule.operator"
+          (change)="updateRuleOperator(i, $any($event.target).value)"
+        >
+          <option value="hasValue">{{ 'Has a value' | translate }}</option>
+          <option value="hasNoValue">{{ 'Has no value' | translate }}</option>
+          <option value="equalsAny">{{ 'Equals any of' | translate }}</option>
+          <option value="notEqualsAny">{{ 'Does not equal any of' | translate }}</option>
+        </select>
+        @if (rule.operator === 'equalsAny' || rule.operator === 'notEqualsAny') {
+          @for (value of rule.values; track value; let j = $index) {
+            <div class="row-with-delete">
+              <input
+                class="form-control"
+                type="text"
+                [value]="value"
+                [placeholder]="'Value' | translate"
+                (change)="updateRuleValue(i, j, $any($event.target).value)"
+              >
+              <div class="icon-btn" (click)="removeRuleValue(i, j)">
+                <ll-icon [size]="20" type="close"></ll-icon>
+              </div>
+            </div>
+          }
+          <div class="icon-btn" (click)="addRuleValue(i)">
+            <ll-icon [size]="20" type="add"></ll-icon>
+          </div>
+        }
+      </div>
+      <div class="icon-btn" (click)="removeCondition(i)">
+        <ll-icon [size]="20" type="close"></ll-icon>
+      </div>
+    </div>
+  }
+} @else {
+  <p class="no-conditions">{{ 'Always display' | translate }}</p>
+}
+<button
+  type="button"
+  class="btn btn-default"
+  [disabled]="!allFields.length"
+  (click)="addCondition()"
+>
+  {{ 'Add condition' | translate }}
+</button>

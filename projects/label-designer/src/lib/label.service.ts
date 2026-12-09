@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { ILabelField, ILabelItem, ILabelStyle, ILabelValueMap, IPageLayout, ISetup } from './label-designer.interface';
+import { ILabelCondition, ILabelField, ILabelItem, ILabelStyle, ILabelValueMap, IPageLayout, ISetup } from './label-designer.interface';
 
 /**
  * @internal
@@ -34,6 +34,34 @@ export class LabelService {
       value === null ||
       (Array.isArray(value) && value.length === 0)
     );
+  }
+
+  public static conditionMatches(condition: ILabelCondition | undefined, data: Record<string, any>): boolean {
+    if (!condition?.rules?.length) {
+      return true;
+    }
+
+    const matches = condition.rules.map(rule => {
+      const value = data[rule.field];
+      const hasValue = LabelService.hasValue(value);
+
+      if (rule.operator === 'hasValue') {
+        return hasValue;
+      }
+      if (rule.operator === 'hasNoValue') {
+        return !hasValue;
+      }
+
+      if (!hasValue) {
+        return false;
+      }
+
+      const values = Array.isArray(value) ? value : [value];
+      const equalsAny = values.some(item => rule.values?.includes(String(item)));
+      return rule.operator === 'notEqualsAny' ? !equalsAny : equalsAny;
+    });
+
+    return condition.operator === 'or' ? matches.some(Boolean) : matches.every(Boolean);
   }
 
   public static getFieldValue(field: ILabelField, value: any, userValueMap?: ILabelValueMap, join: boolean = true): string|string[] {

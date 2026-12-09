@@ -101,4 +101,15 @@ export interface LabelDesignerTranslationsInterface {
   'Are you sure that you want to start a new empty label?'?: string;
   'Are you sure that you want to clear the data form the label?'?: string;
   'Do you want to discard the local changes?'?: string;
+  'Show field when'?: string;
+  'Match'?: string;
+  'All conditions'?: string;
+  'Any condition'?: string;
+  'Has a value'?: string;
+  'Has no value'?: string;
+  'Equals any of'?: string;
+  'Does not equal any of'?: string;
+  'Value'?: string;
+  'Always display'?: string;
+  'Add condition'?: string;
 }

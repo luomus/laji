@@ -39,6 +39,8 @@ import { FieldKeyPipe } from './pipe/field-key.pipe';
 import { IsNumericPipe } from './pipe/is-numeric.pipe';
 import { LabelQRCodeComponent } from './label-qrcode/label-qrcode.component';
 import { LabelBacksideSortPipe } from './pipe/label-backside-sort-pipe';
+import { ConditionSettingsComponent } from './label-designer/label-settings/condition-settings/condition-settings.component';
+import { FormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
@@ -50,6 +52,7 @@ import { LabelBacksideSortPipe } from './pipe/label-backside-sort-pipe';
     LabelItemComponent,
     RulerComponent,
     LabelSettingsComponent,
+    ConditionSettingsComponent,
     LabelFieldsAvailableComponent,
     LabelPageComponent,
     FontSettingsComponent,
@@ -82,6 +85,7 @@ import { LabelBacksideSortPipe } from './pipe/label-backside-sort-pipe';
     CommonModule,
     DragDropModule,
     LabelQRCodeComponent,
+    FormsModule,
   ],
   providers: [
     TranslateService,

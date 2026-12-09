@@ -125,6 +125,17 @@ export interface ILabelItem {
   order?: number;
 }
 
+export interface ILabelCondition {
+  operator: 'and' | 'or';
+  rules: ILabelRule[];
+}
+
+export interface ILabelRule {
+  field: string;
+  operator: 'hasValue' | 'hasNoValue' | 'equalsAny' | 'notEqualsAny';
+  values?: string[];
+}
+
 export interface ILabelField {
   /**
    * Key value in the data object.
@@ -165,6 +176,10 @@ export interface ILabelField {
    * Include separator only if the following value has something.
    */
   separatorOnlyWhenNextNotEmpty?: boolean;
+  /**
+   * Optional condition that determine whether this field is displayed.
+   */
+  displayCondition?: ILabelCondition;
   /**
    * This tells if the field can hold array value or not
    */

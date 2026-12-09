@@ -35,8 +35,17 @@ table td:nth-child(2) {
   padding: 0 15px;
 }
 
+.condition-settings {
+  margin-top: 15px;
+  padding: 15px 0;
+  border-top: 1px solid #ddd;
+
+  h4 {
+    font-size: 100%;
+  }
+}
+
 .delete {
   padding: 5px 0 5px 5px;
   cursor: pointer;
 }
-

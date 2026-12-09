@@ -54,38 +54,44 @@ export class LabelItemComponent {
       return;
     }
 
-    let prev: string;
-    const nextField: Record<string, string> = {};
-    const fields: ILabelField[] = [];
-
-    this._originalFields.forEach((field) => {
+    const fields: (ILabelField | undefined)[] = this._originalFields.map((field): ILabelField | undefined => {
       const dataKey = FieldKeyPipe.getKey(field);
-      if (prev) {
-        nextField[prev] = dataKey;
+      if (!LabelService.conditionMatches(field.displayCondition, this._data)) {
+        return undefined;
       }
-      prev = dataKey;
-    });
-    this._originalFields.forEach(field => {
-      const dataKey = FieldKeyPipe.getKey(field);
-      let newField: ILabelField;
+
       if (field.type === FieldType.text) {
-        newField = {
+        return {
           ...field,
           content: typeof this._data[dataKey] === 'undefined' ? field.content : this._data[dataKey] as string
         };
-      } else if (field.separatorAlways || LabelService.hasValue(this._data[dataKey])) {
-        newField = {
+      }
+      if (field.separatorAlways || LabelService.hasValue(this._data[dataKey])) {
+        return {
           ...field,
           content: LabelService.getFieldValue(field, this._data[dataKey], this._map, true) as string
         };
       }
-      if (newField!) {
-        if (field.separatorOnlyWhenNextNotEmpty && nextField[dataKey] && !LabelService.hasValue(this._data[nextField[dataKey]])) {
-          newField.separator = '';
-        }
-        fields.push(newField);
-      }
+
+      return undefined;
     });
-    this._item = {...this._item, fields};
+
+    const filteredFields = fields
+      .map((field, idx) => {
+        if (!field) {
+          return undefined;
+        }
+
+        if (field.separatorOnlyWhenNextNotEmpty) {
+          const nextField = fields[idx + 1];
+          if (!nextField || !LabelService.hasValue(nextField.content)) {
+            return {...field, separator: ''};
+          }
+        }
+        return field;
+      })
+      .filter((field): field is ILabelField => !!field);
+
+    this._item = {...this._item, fields: filteredFields};
   }
 }
