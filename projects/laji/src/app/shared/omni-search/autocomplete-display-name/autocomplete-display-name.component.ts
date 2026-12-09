@@ -5,7 +5,11 @@ import {
   OnChanges
 } from '@angular/core';
 import { components } from 'projects/laji-api-client/generated/api';
-import { highlightName, TextSegment } from './highlight-name';
+import {
+  AutocompleteDisplay,
+  buildAutocompleteDisplay,
+  displayPartRoleClasses
+} from '../../autocomplete-display/autocomplete-display';
 
 type TaxonAutocompleteResponse = components['schemas']['TaxonAutocompleteResponse'];
 
@@ -20,39 +24,10 @@ export class AutocompleteDisplayNameComponent implements OnChanges {
   @Input() taxon?: TaxonAutocompleteResponse;
   @Input() search = '';
 
-  nameType?: TaxonAutocompleteResponse['nameType'];
-  scientificName?: string;
-  vernacularName?: string;
-  matchingName?: string;
-  scientificNameSegments: TextSegment[] = [];
-  vernacularNameSegments: TextSegment[] = [];
-  matchingNameSegments: TextSegment[] = [];
-  informalTaxonGroups?: {
-    id: string;
-    name: string;
-  }[] = [];
-  informalTaxonGroupClasses: string[] = [];
-  taxonRank?: string;
-  isFinnish?: boolean;
-  isGbif?: boolean;
+  display?: AutocompleteDisplay;
+  readonly roleClasses = displayPartRoleClasses;
 
   ngOnChanges(): void {
-    if (this.taxon) {
-      this.nameType = this.taxon.nameType;
-
-      this.scientificName = this.taxon.scientificName;
-      this.vernacularName = this.taxon.vernacularName;
-      this.matchingName = this.taxon.matchingName;
-
-      this.scientificNameSegments = highlightName(this.scientificName, this.search, true);
-      this.vernacularNameSegments = highlightName(this.vernacularName, this.search);
-      this.matchingNameSegments = highlightName(this.matchingName, this.search);
-
-      this.informalTaxonGroups = this.taxon.informalGroups || [];
-      this.informalTaxonGroupClasses = this.informalTaxonGroups.map(group => group.id);
-      this.taxonRank = this.taxon.taxonRank;
-      this.isFinnish = this.taxon.finnish;
-      this.isGbif = this.taxon.checklist === 'MR.2';
-    }
+    this.display = this.taxon ? buildAutocompleteDisplay(this.taxon, this.search) : undefined;
   }
 }
