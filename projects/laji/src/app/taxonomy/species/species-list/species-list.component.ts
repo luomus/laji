@@ -30,8 +30,8 @@ import { ToQNamePipe } from 'projects/laji/src/app/shared/pipe/to-qname.pipe';
 import { LajiApiClientService } from 'projects/laji-api-client/src/laji-api-client.service';
 import { components } from 'projects/laji-api-client/generated/api.d';
 import { DownloadParams, FORMAT } from '../../../shared-modules/download-modal/download.component';
+import { ReferenceSequenceExportService } from '../../../shared/service/reference-sequence-export.service';
 import { TranslateService } from '@ngx-translate/core';
-import { ExportService } from '../../../shared/service/export.service';
 
 type Taxon = components['schemas']['LajiBackendTaxon'];
 
@@ -86,7 +86,7 @@ export class SpeciesListComponent implements OnInit, OnChanges, OnDestroy {
     private toQname: ToQNamePipe,
     private api: LajiApiClientService,
     private translate: TranslateService,
-    private exportService: ExportService
+    private referenceSequenceExportService: ReferenceSequenceExportService
   ) { }
 
   ngOnInit() {
@@ -232,35 +232,32 @@ export class SpeciesListComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   downloadReferenceSequences({ fileType }: DownloadParams) {
-    this.downloadLoading = true;
+  this.referenceSequencesDownloading = true;
 
-    const columns: { prop: keyof Taxon['referenceSequences'][number]; label: string; cellTemplate?: any }[] = [
-      { prop: 'id', label: 'taxonomy.referenceSequences.taxonId'  },
-      { prop: 'sequenceText', label: 'taxonomy.referenceSequences.sequenceText' },
-      { prop: 'locus', label: 'taxonomy.referenceSequences.locus', cellTemplate: 'label' },
-      { prop: 'specimenId', label: 'taxonomy.referenceSequences.specimenId' },
-      { prop: 'externalSequenceId', label: 'taxonomy.referenceSequences.externalSequenceId' }
-    ];
-
-    this.api.post(
-      '/taxa/{id}/species',
-      { path: { id: this.search.taxonId || 'MX.37600' }, query: { selectedFields: 'id,referenceSequences' } },
-      { hasReferenceSequences: true }
-    ).pipe(switchMap(({ results }) => {
-      const aoa = results.reduce((combined, { id, referenceSequences }) => {
-        referenceSequences?.forEach(refSeq => {
-          combined.push([id, ...columns.map(col => refSeq[col.prop])]);
-        });
-        return combined;
-      }, [columns.map(col => this.translate.instant(col.label))]);
-      return this.exportService.export(
-        aoa,
+  this.api.post(
+    '/taxa/{id}/species',
+    {
+      path: { id: this.search.taxonId || 'MX.37600' },
+      query: { selectedFields: 'id,referenceSequences' }
+    },
+    { hasReferenceSequences: true }
+  ).pipe(
+    switchMap(({ results }) =>
+      this.referenceSequenceExportService.download(
+        results,
         fileType as Exclude<FORMAT, 'gpkg'>,
         this.translate.instant('taxonomy.referenceSequences.download.fileName'),
-        { forceQuotes: true }
-      );
-    })).subscribe();
-  }
+        {
+          includeTaxonId: true,
+          includeSequenceId: true
+        }
+      )
+    )
+  ).subscribe(() => {
+    this.referenceSequencesDownloading = false;
+    this.cd.markForCheck();
+  });
+}
 
   openModal() {
     this.settingsModal.openModal();
