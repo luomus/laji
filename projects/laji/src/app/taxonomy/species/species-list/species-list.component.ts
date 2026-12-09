@@ -232,32 +232,32 @@ export class SpeciesListComponent implements OnInit, OnChanges, OnDestroy {
   }
 
   downloadReferenceSequences({ fileType }: DownloadParams) {
-  this.referenceSequencesDownloading = true;
+    this.referenceSequencesDownloading = true;
 
-  this.api.post(
-    '/taxa/{id}/species',
-    {
-      path: { id: this.search.taxonId || 'MX.37600' },
-      query: { selectedFields: 'id,referenceSequences' }
-    },
-    { hasReferenceSequences: true }
-  ).pipe(
-    switchMap(({ results }) =>
-      this.referenceSequenceExportService.download(
-        results,
-        fileType as Exclude<FORMAT, 'gpkg'>,
-        this.translate.instant('taxonomy.referenceSequences.download.fileName'),
-        {
-          includeTaxonId: true,
-          includeSequenceId: true
-        }
+    this.api.post(
+      '/taxa/{id}/species',
+      {
+        path: { id: this.search.taxonId || 'MX.37600' },
+        query: { selectedFields: 'id,referenceSequences' }
+      },
+      { hasReferenceSequences: true }
+    ).pipe(
+      switchMap(({ results }) =>
+        this.referenceSequenceExportService.download(
+          results,
+          fileType as Exclude<FORMAT, 'gpkg'>,
+          this.translate.instant('taxonomy.referenceSequences.download.fileName'),
+          {
+            includeTaxonId: true,
+            includeSequenceId: true
+          }
+        )
       )
-    )
-  ).subscribe(() => {
-    this.referenceSequencesDownloading = false;
-    this.cd.markForCheck();
-  });
-}
+    ).subscribe(() => {
+      this.referenceSequencesDownloading = false;
+      this.cd.markForCheck();
+    });
+  }
 
   openModal() {
     this.settingsModal.openModal();
