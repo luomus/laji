@@ -6,7 +6,6 @@ export interface ObservationFormQuery {
   timeEnd?: string;
   informalTaxonGroupId?: string[];
   informalTaxonGroupIdNot?: string[];
-  includeOnlyValid?: boolean;
   euInvasiveSpeciesList: boolean;
   controllingRisksOfInvasiveAlienSpeciesGovernment: boolean;
   quarantinePlantPest: boolean;
