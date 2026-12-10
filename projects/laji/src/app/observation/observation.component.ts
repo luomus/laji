@@ -7,7 +7,6 @@ import { ReloadObservationViewService } from '../shared/service/reload-observati
 import { Subscription } from 'rxjs';
 import { getDescription, HeaderService } from '../shared/service/header.service';
 import { TranslateService } from '@ngx-translate/core';
-import { environment } from '../../environments/environment';
 
 
 @Component({

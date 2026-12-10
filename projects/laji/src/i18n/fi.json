@@ -2327,7 +2327,7 @@
   "observation.form.taxonLinking": "Linkityksen taso",
   "observation.info.taxonLinking": "<p>Rajaa havaintoja sen mukaan, kuinka täsmällisesti havainto on pystytty linkittämään lajiluetteloiden taksonikäsitteisiin. Oletuksena näytetään kaikki havainnot.</p> <p>Täsmällinen: Havainto on linkitetty lajiluettelossa esiintyvään nimeen havainnossa ilmoitetun nimen ja tietojen perusteella, tarvittaessa synonymiaa hyödyntäen.</p> <p>Epätäsmällinen: Havainnon nimeä ei ole pystytty linkittämään lajiluetteloissa esiintyvään nimeen. Havainto on kuitenkin pystytty linkittämään havainnossa ilmoitetun nimen osan perusteella ylemmälle taksonomiselle tasolle.</p><p>Ei linkity: Havainnon ilmoitettua nimeä ei ole pystytty linkittämään lajiluetteloissa esiintyvään taksonikäsitteeseen.</p>",
   "observation.form.taxonLinking.exact": "Täsmällinen",
-  "observation.form.taxonLinking.partial": "Epätäsmällinen",
+  "observation.form.taxonLinking.nonExact": "Epätäsmällinen",
   "observation.form.taxonLinking.noLinking": "Ei linkity",
   "observation.form.checklist": "Lajiluettelo",
   "observation.info.checklist": "Rajaa havaintoja sen mukaan, mihin lajiluetteloon havainnon tulkittu taksoni kuuluu. Oletuksena näytetään molempiin lajiluetteloihin liittyvät havainnot.",

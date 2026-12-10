@@ -96,7 +96,9 @@ export class SearchQueryService implements SearchQueryInterface {
     'identificationBasis',
     'samplingMethod',
     'taxonRankId',
-    'hasValue'
+    'hasValue',
+    'taxonLinking',
+    'checklist'
   ];
 
   // noinspection JSUnusedLocalSymbols
@@ -431,12 +433,12 @@ export class SearchQueryService implements SearchQueryInterface {
     return uniqueKeys.reduce((changed: WarehouseQueryInterface, key: keyof WarehouseQueryInterface) => {
       const value1 = query1[key];
       const value2 = query2[key];
+      const areEqual = Array.isArray(value1) && Array.isArray(value2)
+        ? Util.equalsArray(value1, value2)
+        : value1 === value2;
 
-      if (SearchQueryService.hasValue(value1) || SearchQueryService.hasValue(value2)) {
-        const areArrays = Array.isArray(value1) && Array.isArray(value2);
-        if (!(value1 === value2 || (areArrays && Util.equalsArray(value1, value2)))) {
-          (changed as any)[key] = query2[key];
-        }
+      if (!areEqual) {
+        (changed as any)[key] = query2[key];
       }
 
       return changed;

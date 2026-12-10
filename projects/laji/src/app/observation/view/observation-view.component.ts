@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import { ChangeDetectionStrategy, Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
-import { combineLatest, Observable, Subscription } from 'rxjs';
+import { Observable, Subscription } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { ObservationResultComponent } from '../result/observation-result.component';
 import { Router } from '@angular/router';
@@ -8,13 +8,11 @@ import { IObservationViewModel, ObservationFacade } from '../observation.facade'
 import { WarehouseQueryInterface } from '../../shared/model/WarehouseQueryInterface';
 import { startWith, tap } from 'rxjs/operators';
 import { BrowserService } from '../../shared/service/browser.service';
-import { UserSettingsResultList, UserService } from '../../shared/service/user.service';
+import { UserSettingsResultList } from '../../shared/service/user.service';
 import { LocalizeRouterService } from '../../locale/localize-router.service';
 import { environment } from '../../../environments/environment';
 import { Global } from '../../../environments/global';
-import { ToastsService } from '../../shared/service/toasts.service';
 import { SidebarComponent } from 'projects/laji-ui/src/lib/sidebar/sidebar.component';
-import { ActiveToast } from 'ngx-toastr';
 import { ObservationFormQuery } from '../form/observation-form-query.interface';
 import { LocalStorageService } from 'ngx-webstorage';
 import { DataFetchMode as ObservationFormType } from '../observation-data.service';
@@ -84,7 +82,6 @@ export class ObservationViewComponent implements OnInit, OnDestroy, OnChanges {
   vm$?: Observable<IObservationViewModel>;
   settingsList$?: Observable<UserSettingsResultList>;
 
-  private searchButtonInfoToast?: ActiveToast<any>;
   private searchButtonInfoToastOnHiddenSub?: Subscription;
   private mainSubscription = new Subscription();
 
@@ -94,8 +91,6 @@ export class ObservationViewComponent implements OnInit, OnDestroy, OnChanges {
     private browserService: BrowserService,
     private localizeRouterService: LocalizeRouterService,
     private route: Router,
-    private userService: UserService,
-    private toastsService: ToastsService,
     private localStorageService: LocalStorageService
   ) {}
 
@@ -126,25 +121,13 @@ export class ObservationViewComponent implements OnInit, OnDestroy, OnChanges {
     );
     this.mainSubscription.add(
       this.observationFacade.activeQuery$.pipe(
-        tap((query) => {
+        tap(() => {
           if (this.results) {
             this.results.reloadTabs();
           }
         })
       ).subscribe()
     );
-    /*
-    this.mainSubscription.add(
-      combineLatest([
-        this.observationFacade.showSearchButtonInfo$,
-        this.observationFacade.tmpQueryHasChanges$]
-      ).subscribe(([show, hasChanges]) => {
-        if (show && hasChanges) {
-          this.showSearchButtonInfoToast();
-        }
-      })
-    );
-    */
   }
 
   ngOnDestroy() {
@@ -184,22 +167,5 @@ export class ObservationViewComponent implements OnInit, OnDestroy, OnChanges {
 
   toggleMobile() {
     this.statusFilterMobile = !this.statusFilterMobile;
-  }
-
-  private showSearchButtonInfoToast() {
-    if (!this.searchButtonInfoToast) {
-      this.searchButtonInfoToast = this.toastsService.showInfo(
-        this.translate.instant('observation.form.searchButtonInfo'),
-        undefined,
-        {
-          disableTimeOut: true,
-          closeButton: true,
-          positionClass: 'toast-center-center'
-        }
-      );
-      this.searchButtonInfoToastOnHiddenSub = this.searchButtonInfoToast!.onHidden.subscribe(() => {
-        this.observationFacade.hideSearchButtonInfo();
-      });
-    }
   }
 }
