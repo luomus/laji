@@ -1,4 +1,4 @@
-import { combineLatest, debounceTime, tap, switchMap, distinctUntilChanged, of, map } from 'rxjs';
+import { combineLatest, debounceTime, tap, distinctUntilChanged, of, map } from 'rxjs';
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -10,19 +10,22 @@ import {
   OnInit,
   Output,
 } from '@angular/core';
-import { of as ObservableOf, Subscription } from 'rxjs';
+import { Subscription } from 'rxjs';
 import { UntypedFormControl } from '@angular/forms';
 import { Logger } from '../logger/logger.service';
 import { Router } from '@angular/router';
 import { LocalizeRouterService } from '../../locale/localize-router.service';
-import { TaxaWithAutocomplete, TaxonAutocompleteService } from '../service/taxon-autocomplete.service';
 import { TranslateService } from '@ngx-translate/core';
 import { LajiApiClientService } from 'projects/laji-api-client/src/laji-api-client.service';
-import { paths } from 'projects/laji-api-client/generated/api';
+import { components, paths } from 'projects/laji-api-client/generated/api';
 
 type UnitCountQuery = paths['/warehouse/query/unit/count']['get']['parameters']['query'];
 
-type InternalTaxon = TaxaWithAutocomplete & {count?: number; informalTaxonGroups?: any; informalTaxonGroupsClass?: any};
+type InternalTaxon = components['schemas']['TaxonAutocompleteResponse'] & {
+  count?: number;
+  informalTaxonGroups?: any;
+  informalTaxonGroupsClass?: any;
+};
 
 @Component({
     selector: 'laji-omni-search',
@@ -59,7 +62,6 @@ export class OmniSearchComponent implements OnInit, OnChanges, OnDestroy {
               private router: Router,
               private changeDetector: ChangeDetectorRef,
               private logger: Logger,
-              private taxonAutocompleteService: TaxonAutocompleteService,
               private translate: TranslateService
   ) {
   }
@@ -174,7 +176,7 @@ export class OmniSearchComponent implements OnInit, OnChanges, OnDestroy {
       matchType: this.matchType,
       checklist: 'MR.1,MR.2'
     }}, { langFallback: false }).pipe(
-        switchMap(taxa => this.taxonAutocompleteService.getInfo(taxa.results, this.search))
+        map(taxa => taxa.results)
       )
       .subscribe(
         data => {

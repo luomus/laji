@@ -76,8 +76,10 @@ export class TaxonAutocompleteComponent implements AfterViewInit, OnDestroy {
     this.dataSource = this.dataSource.pipe(
       distinctUntilChanged(),
       switchMap((token: string) => this.getTaxa(token)),
-      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-      switchMap((taxa: any[]) => this.taxonAutocompleteService.getInfo(taxa, this.value!)),
+      map((taxa: TaxonAutocompleteResponse[]) => taxa.map(taxon => ({
+        ...taxon,
+        autocompleteSelectedName: this.taxonAutocompleteService.getAutocompleteSelectedName(taxon)
+      }))),
       switchMap((data) => {
         if (this.value) {
           return ObservableOf(data);

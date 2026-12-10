@@ -10,6 +10,7 @@ import { FormattedNumber } from './pipe/formated-number.pipe';
 import { ObservationCountComponent } from '../observation/count/observation-count.component';
 import { PanelComponent } from './panel/panel.component';
 import { OmniSearchComponent } from './omni-search/omni-search.component';
+import { AutocompleteDisplayNameComponent } from './omni-search/autocomplete-display-name/autocomplete-display-name.component';
 import { SafePipe } from './pipe/safe.pipe';
 import { ImageModalComponent } from './gallery/image-gallery/image-modal.component';
 import { ToQNamePipe } from './pipe/to-qname.pipe';
@@ -92,7 +93,7 @@ import { JoinByPipe } from './pipe/join-by.pipe';
         UsersPipe, LabelPipe, CollectionNamePipe, SafePipe, FormattedNumber,
         AreaNamePipe, TaxonNamePipe, CollectionNamePipe, FormNamePipe,
         ObservationCountComponent, GalleryComponent,
-        PanelComponent, OmniSearchComponent, ImageModalComponent, ImageModalOverlayComponent,
+        PanelComponent, OmniSearchComponent, AutocompleteDisplayNameComponent, ImageModalComponent, ImageModalOverlayComponent,
         AuthoritiesDirective, ImageComponent, NlToBrPipe,
         HideScrollDirective, FixedBelowDirective, ClickOutSideDirective,
         ObservationGroupSelectComponent, IucnGroupSelectComponent,
@@ -162,7 +163,7 @@ import { JoinByPipe } from './pipe/join-by.pipe';
         ToQNamePipe, ValuesPipe, CollectionNamePipe, FormNamePipe,
         ToFullUriPipe, TooltipModule, DropdownModule, AlertModule, PopoverModule,
         FormattedNumber, ObservationCountComponent, GalleryComponent,
-        PanelComponent, OmniSearchComponent, ImageModalComponent, NlToBrPipe, PaginatorModule,
+        PanelComponent, OmniSearchComponent, AutocompleteDisplayNameComponent, ImageModalComponent, NlToBrPipe, PaginatorModule,
         AuthoritiesDirective, MomentModule, LocalizePipe, HideScrollDirective, FixedBelowDirective, ClickOutSideDirective,
         IucnGroupSelectComponent,
         ObservationGroupSelectComponent,

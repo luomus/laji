@@ -30,7 +30,9 @@ import { LajiApiClientService } from 'projects/laji-api-client/src/laji-api-clie
     autocorrect="off">
 
     <ng-template #taxonItem let-model="item">
-     <span class="autocomplete-container" [innerHtml]="model['autocompleteDisplayName' ]"></span>
+     <span class="autocomplete-container">
+      <laji-autocomplete-display-name [taxon]="model" [search]="_taxonName ? _taxonName : ''"></laji-autocomplete-display-name>
+     </span>
     </ng-template>
   `,
     styleUrls: ['taxon-select.scss'],
@@ -71,7 +73,10 @@ export class TaxonSelectComponent {
         distinctUntilChanged(),
         switchMap((token: string) => this.getTaxa(token)),
         // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-        switchMap((taxa: any[]) => this.taxonAutocompleteService.getInfo(taxa, this._taxonName!)),
+        map((taxa: any[]) => taxa.map(taxon => ({
+          ...taxon,
+          autocompleteSelectedName: this.taxonAutocompleteService.getAutocompleteSelectedName(taxon)
+        }))),
         switchMap((data: any[]) => {
           this.typeaheadMatch = undefined;
           if (this._taxonName) {
