@@ -13,6 +13,7 @@ import { tap } from 'rxjs/operators';
   selector: 'ba-app',
   template: `
     <ba-navbar></ba-navbar>
+    <div class="d-flex justify-center deprecation-note">Tulospalvelun päivitys on päättynyt. Atlaksen tulosjulkaisu on osoitteessa <a href="https://lintuatlas.fi/" class="ml-2">lintuatlas.fi</a></div>
     <div class="main-view">
       <ng-container *ngIf="breadcrumbs$ | async; let breadcrumbs">
         <div class="container" *ngIf="breadcrumbs.length > 0">

@@ -7,7 +7,6 @@
 }
 
 .main-view {
-  padding-top: $navbar-min-height;
   flex-grow: 1;
 }
 
@@ -21,4 +20,11 @@
 
 :host ::ng-deep ngx-datatable.material .datatable-body-row.datatable-row-odd {
   background: $neutral-2;
+}
+
+.deprecation-note {
+  margin-top: $navbar-min-height;
+  color: $danger-8;
+  background-color: $danger-1;
+  border: 1px solid $danger-4;
 }
