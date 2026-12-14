@@ -1731,8 +1731,8 @@
   "saveObservations.desc": "Tallentamalla lajihavaintosi johonkin Lajitietokeskuksen palveluun, tuot sen tutkijoiden ja muiden tiedontarvitsijoiden käytettäväksi ja valintasi mukaan Laji-fi portaaliin julkisesti nähtäväksi. Voit ilmoittaa yksittäisiä havaintoja, pitää omaa havaintopäiväkirjaa tai osallistua kansalaistiedehankkeisiin.",
   "saveObservations.easy": "Avoin havaintolomake",
   "saveObservations.easy.1": "Ilmoita yksittäinen havainto kirjautumatta",
-  "saveObservations.easy.2": "Havaintoa voi muokata viikon ajan tallentamisesta",
-  "saveObservations.easy.3": "Sinulle, joka et halua kirjautua",
+  "saveObservations.easy.2": "Jos luot tilin, voit muokata havaintojasi",
+  "saveObservations.easy.3": "Yksinkertainen ja helppo",
   "saveObservations.easy.report": "Ilmoita havainto",
   "saveObservations.h1": "Tallenna luontohavaintoja Lajitietokeskukseen",
   "saveObservations.mobile.1": "Ota kuva mobiilisovelluksella",
@@ -2323,5 +2323,7 @@
   "whatsNew.message": "laji.fi on Suomen Lajitietokeskuksen testikäytössä oleva portaali. Tietoja täydennetään ja ominaisuuksia parannetaan jatkuvasti. Palaute on tervetullutta - sitä voi lähettää palautelomakkeella tai osoitteeseen info@laji.fi. Kiitos!<p>Voit katsoa tuoreimmat muutokset <a href=\"https://laji.fi\">etusivun</a> ajankohtaista osiosta.</p",
   "wholeYear": "Koko vuosi {{year}}",
   "yes": "Kyllä",
-  "project-form.mobile-non-logged-thanks-for-submit": "Kiitos luontohavainnon ilmoittamisesta! Voit tarkastella havaintoasi tämän linkin kautta: "
+  "project-form.mobile-thanks-for-submit": "Kiitos luontohavainnon ilmoittamisesta! Saat tästä hetken kuluttua sähköpostia.",
+  "project-form.mobile-thanks-for-submit.non-logged": "Jos haluat muokata havaintoa, rekisteröidy laji.fi:hin samalla sähköpostiosoitteella jolla ilmoitit havainnon.",
+  "project-form.mobile-thanks-for-submit.observations-link": "Voit selata havaintoja täällä: "
 }

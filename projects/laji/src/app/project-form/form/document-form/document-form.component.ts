@@ -125,7 +125,7 @@ export class DocumentFormComponent implements OnInit, OnDestroy {
     });
   }
 
-  successNavigation(documentID: string) {
+  successNavigation() {
     if (this.vm.form.options?.simple) {
       this.router.navigate(this.localizeRouterService.translateRoute([this.vm.form.category ? '/save-observations' : '/vihko']));
     } else if (this.vm.form.options?.resultServiceType) {
@@ -135,7 +135,7 @@ export class DocumentFormComponent implements OnInit, OnDestroy {
     } else {
         this.projectFormService.getProjectRootRoute$(this.route).pipe(take(1)).subscribe(projectRoute => {
           if (this.vm.form.options?.mobile) {
-            this.router.navigate(['./about'], { relativeTo: projectRoute, state: { documentID } });
+            this.router.navigate(['./about'], { relativeTo: projectRoute, state: { submitted: true } });
           } else {
             this.browserService.goBack(() => {
               this.router.navigate(['./submissions'], { relativeTo: projectRoute } );
@@ -245,14 +245,14 @@ export class DocumentFormComponent implements OnInit, OnDestroy {
   saveDocument(document: Document) {
     this.lajiForm.block();
     this.saving = true;
-    this.documentFormFacade.save({...document, publicityRestrictions: this.publicityRestrictions}).subscribe(savedDocument => {
+    this.documentFormFacade.save({...document, publicityRestrictions: this.publicityRestrictions}).subscribe(() => {
       this.lajiForm.unBlock();
       this.saving = false;
       this.toastsService.showSuccess(this.getMessage(
           this.publicityRestrictions === 'MZ.publicityRestrictionsPrivate' ? 'success-temp' : 'success',
          this.translate.instant('haseka.form.success')
       ));
-      this.successNavigation(savedDocument.id!);
+      this.successNavigation();
     }, (e) => {
       this.lajiForm.unBlock();
       this.saving = false;
@@ -276,14 +276,14 @@ export class DocumentFormComponent implements OnInit, OnDestroy {
             leg: person?.id ? [person.id] : undefined
           }
         }))
-    ).subscribe(doc => {
+    ).subscribe(() => {
       this.formPersistentState = undefined;
       this.documentFormFacade.clearUnlinkedTmpDocsSub();
       this.toastsService.showSuccess(this.getMessage(
         this.publicityRestrictions === 'MZ.publicityRestrictionsPrivate' ? 'success-temp' : 'success',
        this.translate.instant('haseka.form.success')
       ));
-      this.successNavigation(doc.id!);
+      this.successNavigation();
     });
   }
 

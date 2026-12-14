@@ -1407,3 +1407,9 @@ span.simple-option {
     padding-left: unset;
   }
 }
+
+@media (min-width: 768px) {
+  body {
+    zoom: 1.4;
+  }
+}

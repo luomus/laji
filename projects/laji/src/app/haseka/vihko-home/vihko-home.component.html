@@ -2,7 +2,7 @@
 <h2 translate>vihko.home.title</h2>
 <div class="d-flex flex-row flex-wrap">
   <div class="form-card strong xs:basis-0 sm:basis-5 basis-3 m-3">
-    <h3><a [routerLink]="['/project', 'ilmoita'] | localize" translate>vihko.home.form.mobile</a></h3>
+    <h3><a [routerLink]="['/project', 'ilmoita', 'form'] | localize" translate>vihko.home.form.mobile</a></h3>
     <p translate>vihko.home.form.mobile.desc</p>
     <ul>
       <li>
@@ -19,15 +19,6 @@
       </li>
     </ul>
   </div>
-  <!--
-  <div class="form-card strong xs:basis-0 sm:basis-5 basis-3 m-3">
-    <h3><a routerLink="" translate>vihko.home.form.matrix</a></h3>
-    <p translate>vihko.home.form.matrix.desc</p>
-    <ul>
-      <li><a routerLink="" translate>vihko.home.form.matrix.1</a></li>
-    </ul>
-  </div>
-  -->
   <div *lajiForTypes="['dev']" class="form-card strong xs:basis-0 sm:basis-4 basis-3 m-3">
     <h3><a [routerLink]="['/project', 'JX.5190']" translate>vihko.home.form.collection</a></h3>
     <p translate>vihko.home.form.collection.desc</p>

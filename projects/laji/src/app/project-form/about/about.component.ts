@@ -34,7 +34,7 @@ export class AboutComponent implements OnInit {
 
   aboutData$!: Observable<AboutData | undefined>;
 
-  savedDocumentID = history.state.documentID;
+  submitted = history.state.submitted;
 
   constructor(private userService: UserService,
               private formPermissionService: FormPermissionService,
