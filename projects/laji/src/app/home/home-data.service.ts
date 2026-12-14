@@ -83,11 +83,9 @@ const HOME_QUERY = gql`
     ) {
       total
     }
-    species: warehouse_query_unit_aggregate(
-      cache: true
-      aggregateBy: unit_linkings_taxon_id
-      taxonRankId: "MX.species",
-      finnish: true
+    species: TaxaController_getPageWithFilters(
+      pageSize: 0,
+      input: { taxonRank: "MX.species", finnish: true }
     ) {
       total
     }
