@@ -33,7 +33,9 @@
           }
         </div>
         <ng-template #taxonItem let-model="item">
-          <span class="autocomplete-container" [innerHtml]="model['autocompleteDisplayName' ]"></span>
+          <span class="autocomplete-container">
+            <laji-autocomplete-display-name [taxon]="model" [search]="value ? value : ''"></laji-autocomplete-display-name>
+          </span>
         </ng-template>
       </div>
       @if (showResult) {

@@ -1,0 +1,29 @@
+@if (display) {
+  @for (part of display.parts; track $index) {
+    <span [class]="roleClasses[part.role]">
+      {{ part.prefix }}
+      <span [style.font-style]="part.italic ? 'italic' : null">
+        @for (segment of part.name; track $index) {
+          @if (segment.bold) {<b>{{ segment.text }}</b>}
+          @else {<ng-container>{{ segment.text }}</ng-container>}
+        }
+      </span>
+      {{ part.suffix }}
+    </span>
+  }
+  <span class="flag-taxonRank">
+    @if (display.meta.taxonRank) {
+      ({{ display.meta.taxonRank | label }})
+    }
+    <span class="container-flag-taxonRank">
+      <span class="taxon-groups">
+        <span class="container-taxon-group informal-group-image" [ngClass]="display.meta.informalGroupIds"></span>
+      </span>
+      @switch (display.meta.flag) {
+        @case ('finnish') { <span class="autocomplete-small-flag finnish-flag"></span> }
+        @case ('gbif') { <span class="autocomplete-small-flag no-border gbif-icon"></span> }
+        @default { <span class="autocomplete-small-flag no-border"></span> }
+      }
+    </span>
+  </span>
+}

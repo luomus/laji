@@ -1,4 +1,4 @@
-import {map,  mergeMap, switchMap } from 'rxjs';
+import {map,  mergeMap } from 'rxjs';
 import { Component, EventEmitter, Input, OnInit,
 Output, ChangeDetectorRef, ElementRef, ViewChild, HostListener,
 ChangeDetectionStrategy, AfterContentChecked } from '@angular/core';
@@ -115,11 +115,14 @@ export class AnnotationFormNewComponent implements OnInit, AfterContentChecked {
   ngOnInit() {
     this.initAnnotationTags();
     this.initCurrentTaxonName();
-    this.taxonAutocomplete = Observable.create((observer: any) => {
+    this.taxonAutocomplete = new Observable<string>(observer => {
       observer.next(this.annotation.identification.taxon);
     }).pipe(
       mergeMap((query: string) => this.getTaxa(query)),
-      switchMap((taxa: any[]) => this.taxonAutocompleteService.getInfo(taxa, this.annotation.identification.taxon))
+      map(taxa => taxa.map(taxon => ({
+        ...taxon,
+        autocompleteSelectedName: this.taxonAutocompleteService.getAutocompleteSelectedName(taxon)
+      })))
     );
   }
 

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { TaxonSelectComponent } from './taxon-select.component';
 import { FormsModule } from '@angular/forms';
 import { TypeaheadModule } from 'projects/laji-ui/src/lib/typeahead/typeahead.module';
+import { SharedModule } from '../../shared/shared.module';
 
 @NgModule({
   declarations: [
@@ -11,8 +12,9 @@ import { TypeaheadModule } from 'projects/laji-ui/src/lib/typeahead/typeahead.mo
   imports: [
     CommonModule,
     FormsModule,
-    TypeaheadModule
-  ],
+    TypeaheadModule,
+    SharedModule
+],
   exports: [
     TaxonSelectComponent
   ]
