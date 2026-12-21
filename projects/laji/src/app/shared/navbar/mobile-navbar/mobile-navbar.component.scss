@@ -1,0 +1,162 @@
+@use 'vars' as *;
+
+.mobile-navbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1030;
+}
+
+.mobile-navbar-header {
+  display: flex;
+  justify-content: space-between;
+  height: 50px;
+  background: $primary-6;
+}
+
+.navbar-brand {
+  color: $primary-2;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.env {
+  position: absolute;
+  left:0;
+  top:0;
+  width: 50px;
+  height: 50px;
+  z-index: 2;
+}
+
+.env.beta  {
+  background-image: url("/static/images/beta.png");
+}
+
+.env.dev, .env.staging {
+  background-image: url("/static/images/dev.png");
+}
+
+.search {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  margin: 8px 0 8px 15px;
+}
+
+:host ::ng-deep .search .omni-search-results {
+  max-width: calc(100vw - 30px);
+  max-height: calc(100dvh - 60px);
+}
+
+.menu-toggle {
+  margin: 8px 15px;
+  padding: 8px 10px;
+  border: 1px solid $primary-2;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.icon-bar {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: $primary-2;
+
+  &+& {
+    margin-top: 4px;
+  }
+}
+
+.overlay {
+  position: fixed;
+  inset: 50px 0 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: rgba($neutral-2, 0.95);
+}
+
+.nav-links,
+.nav-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-links {
+  padding: 1em;
+  text-align: left;
+  font-size: 1.5em;
+
+  a,
+  summary,
+  ::ng-deep laji-feedback > a {
+    display: block;
+    padding: 0.5em;
+    color: $neutral-7;
+    cursor: pointer;
+  }
+
+  summary {
+    display: list-item;
+    list-style-position: inside;
+  }
+
+  ul {
+    font-size: 0.85em;
+    margin-left: 1em;
+  }
+}
+
+.user-menu {
+  margin-top: auto;
+  padding-bottom: 5vh;
+  text-align: center;
+  width: 100%;
+
+  hr {
+    width: 75%;
+    border-color: $neutral-4;
+  }
+
+  h5 {
+    color: $primary-7;
+    font-size: 1em;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  a {
+    font-size: 1.5em;
+    margin: 0.5em;
+    color: $neutral-7;
+    cursor: pointer;
+
+    &:hover {
+      color: $neutral-7;
+    }
+  }
+}
+
+.languages {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1em;
+  font-size: 0.85em;
+
+  .user-menu & a {
+    &,
+    &:hover {
+      color: $primary-5;
+    }
+  }
+}
+
+.user-links {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

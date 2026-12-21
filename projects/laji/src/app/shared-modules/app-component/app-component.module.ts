@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AppComponent } from './app.component';
 import { NavbarComponent } from '../../shared/navbar';
+import { NavbarContainerComponent } from '../../shared/navbar/navbar.container';
+import { MobileNavbarComponent } from '../../shared/navbar/mobile-navbar/mobile-navbar.component';
 import { FooterComponent } from '../../shared/footer/footer.component';
 import { FeedbackComponent } from '../../shared/feedback/feedback.component';
 import { ForumComponent } from '../../forum/forum.component';
@@ -17,6 +19,8 @@ import { ModalModule } from 'projects/laji-ui/src/lib/modal/modal.module';
 @NgModule({
   declarations: [
     NavbarComponent,
+    NavbarContainerComponent,
+    MobileNavbarComponent,
     FooterComponent,
     IucnFooterComponent,
     FeedbackComponent,
@@ -35,6 +39,8 @@ import { ModalModule } from 'projects/laji-ui/src/lib/modal/modal.module';
   ],
   exports: [
     NavbarComponent,
+    NavbarContainerComponent,
+    MobileNavbarComponent,
     FooterComponent,
     IucnFooterComponent,
     FeedbackComponent,
