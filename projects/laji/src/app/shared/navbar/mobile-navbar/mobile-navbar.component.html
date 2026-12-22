@@ -65,24 +65,24 @@
         </ng-container>
       </ul>
       <div class="user-menu">
-        <li class="languages">
+        <ul class="languages">
           @if (translate.getCurrentLang() !== 'fi') {
-          <a rel="alternate" hreflang="fi" [routerLink]="[] | localize:'fi'" queryParamsHandling="preserve">Suomeksi</a>
+            <li><a rel="alternate" hreflang="fi" [routerLink]="[] | localize:'fi'" queryParamsHandling="preserve">Suomeksi</a></li>
           }
           @if (translate.getCurrentLang() !== 'sv') {
-          <a rel="alternate" hreflang="sv" [routerLink]="[] | localize:'sv'" queryParamsHandling="preserve">På svenska</a>
+            <li><a rel="alternate" hreflang="sv" [routerLink]="[] | localize:'sv'" queryParamsHandling="preserve">På svenska</a></li>
           }
           @if (translate.getCurrentLang() !== 'en') {
-          <a rel="alternate" hreflang="en" [routerLink]="[] | localize:'en'" queryParamsHandling="preserve">In English</a>
+            <li><a rel="alternate" hreflang="en" [routerLink]="[] | localize:'en'" queryParamsHandling="preserve">In English</a></li>
           }
-        </li>
+        </ul>
         <hr>
         <div class="user-links" *lajiBrowserOnly>
           @if (userService.isLoggedIn$ | async) {
-          <a [routerLink]="['/user'] | localize">{{ 'navigation.user.profile' | translate }}</a>
-          <a [routerLink]="['/user/logout'] | localize">{{ 'navigation.user.logout' | translate }}</a>
+            <a [routerLink]="['/user'] | localize">{{ 'navigation.user.profile' | translate }}</a>
+            <a [routerLink]="['/user/logout'] | localize">{{ 'navigation.user.logout' | translate }}</a>
           } @else {
-          <a href="#login" (click)="doLogin($event)">{{ 'navigation.user.login' | translate }}</a>
+            <a href="#login" (click)="doLogin($event)">{{ 'navigation.user.login' | translate }}</a>
           }
         </div>
       </div>

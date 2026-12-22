@@ -21,8 +21,8 @@
 
 .env {
   position: absolute;
-  left:0;
-  top:0;
+  left: 0;
+  top: 0;
   width: 50px;
   height: 50px;
   z-index: 2;
@@ -52,16 +52,17 @@
 .menu-toggle {
   margin: 8px 15px;
   padding: 8px 10px;
-  border: 1px solid $primary-2;
+  border: 1px solid $primary-3;
   border-radius: 4px;
   background: transparent;
+  box-shadow: 0px 1px 3px $primary-7;
 }
 
 .icon-bar {
   display: block;
   width: 22px;
   height: 2px;
-  background: $primary-2;
+  background: $primary-3;
 
   &+& {
     margin-top: 4px;
@@ -91,17 +92,18 @@
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 1em;
+  padding: $sp-5;
   text-align: left;
-  font-size: 1.5em;
+  font-size: $fs-5;
 
   a,
   summary,
   ::ng-deep laji-feedback > a {
     display: block;
-    padding: 0.5em;
     color: $neutral-7;
     cursor: pointer;
+    text-decoration: none;
+    margin-bottom: $sp-4;
   }
 
   summary {
@@ -110,64 +112,37 @@
   }
 
   ul {
-    font-size: 0.85em;
-    margin-left: 1em;
+    font-size: $fs-3;
+    margin-left: $sp-5;
   }
 }
 
 .user-menu {
-  flex: 0 0 auto;
-  box-sizing: border-box;
-  max-height: 70%;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding-bottom: 2vh;
-  text-align: center;
-  width: 100%;
-  box-shadow: 0 -4px 12px rgb(0 0 0 / 8%);
+  font-size: $fs-2;
+}
 
-  hr {
-    width: 75%;
-    border-color: $neutral-4;
-    margin: 1em auto;
-  }
-
-  h5 {
-    color: $primary-7;
-    font-size: 1em;
-    font-weight: 600;
-    text-transform: uppercase;
-  }
-
-  a {
-    font-size: 1.5em;
-    margin: 0.2em;
-    color: $neutral-7;
-    cursor: pointer;
-
-    &:hover {
-      color: $neutral-7;
-    }
-  }
+.user-menu hr {
+  border-color: $neutral-5;
+  margin: auto;
+  margin-top: $sp-4;
+  margin-bottom: $sp-4;
+  width: 80vw;
 }
 
 .languages {
+  list-style: none;
+  padding: 0;
   display: flex;
   justify-content: center;
-  flex-wrap: wrap;
-  margin-top: 1em;
-  font-size: 0.85em;
+  gap: $sp-4;
 
-  .user-menu & a {
-    &,
-    &:hover {
-      color: $primary-5;
-    }
-  }
+  margin-bottom: $sp-4;
 }
 
 .user-links {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  justify-content: center;
+  gap: $sp-4;
+
+  margin-bottom: $sp-4;
 }
