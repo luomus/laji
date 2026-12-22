@@ -73,9 +73,10 @@
   inset: 50px 0 0;
   display: flex;
   flex-direction: column;
-  overflow-y: auto;
+  overflow: hidden;
   overscroll-behavior: contain;
-  background: rgba($neutral-2, 0.95);
+  background: rgba($neutral-2, 0.92);
+  backdrop-filter: blur(5px);
 }
 
 .nav-links,
@@ -86,6 +87,10 @@
 }
 
 .nav-links {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1em;
   text-align: left;
   font-size: 1.5em;
@@ -111,14 +116,20 @@
 }
 
 .user-menu {
-  margin-top: auto;
-  padding-bottom: 5vh;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  max-height: 70%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 2vh;
   text-align: center;
   width: 100%;
+  box-shadow: 0 -4px 12px rgb(0 0 0 / 8%);
 
   hr {
     width: 75%;
     border-color: $neutral-4;
+    margin: 1em auto;
   }
 
   h5 {
@@ -130,7 +141,7 @@
 
   a {
     font-size: 1.5em;
-    margin: 0.5em;
+    margin: 0.2em;
     color: $neutral-7;
     cursor: pointer;
 

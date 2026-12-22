@@ -23,69 +23,69 @@
   </div>
 
   @if (collapse) {
-  <div id="mobile-navbar-links" class="overlay">
-    <ul class="nav-links">
-      <ng-container *lajiForTypes="['iucn']">
-        <li><a [routerLink]="['/results'] | localize">{{ 'iucn.taxon.title' | translate }}</a></li>
-        <li><a [routerLink]="['/regional'] | localize">{{ 'iucn.regional.title' | translate }}</a></li>
-        <li><a [routerLink]="['/publications'] | localize">{{ 'iucn.publications.title' | translate }}</a></li>
-        <li><a [routerLink]="['/about'] | localize">{{ 'iucn.about.title' | translate }}</a></li>
-      </ng-container>
-      <ng-container *lajiForTypes="['dev', 'prod', 'beta']">
-        <li>
-          <details>
-            <summary>{{ 'navigation.taxonomy' | translate }}</summary>
-            <ul>
-              <li><a [routerLink]="['/taxon/browse'] | localize">{{ 'taxonomy.browseSpeciesPage' | translate }}</a></li>
-              <li><a [routerLink]="['/taxon/list'] | localize" [queryParams]="{ finnish: true }">{{
-                  'taxonomy.speciesPage' | translate }}</a></li>
-              <li><a [routerLink]="['/taxon/MX.37600/taxonomy'] | localize" [queryParams]="{ showTree: true }">{{
-                  'taxonomy.taxonPage' | translate }}</a></li>
-              <li *lajiForTypes="['dev']"><a [routerLink]="['/trait-db'] | localize">{{ 'taxonomy.traitDb' | translate
-                  }}</a></li>
-            </ul>
-          </details>
+    <div id="mobile-navbar-links" class="overlay">
+      <ul class="nav-links">
+        <ng-container *lajiForTypes="['iucn']">
+          <li><a [routerLink]="['/results'] | localize">{{ 'iucn.taxon.title' | translate }}</a></li>
+          <li><a [routerLink]="['/regional'] | localize">{{ 'iucn.regional.title' | translate }}</a></li>
+          <li><a [routerLink]="['/publications'] | localize">{{ 'iucn.publications.title' | translate }}</a></li>
+          <li><a [routerLink]="['/about'] | localize">{{ 'iucn.about.title' | translate }}</a></li>
+        </ng-container>
+        <ng-container *lajiForTypes="['dev', 'prod', 'beta']">
+          <li>
+            <details>
+              <summary>{{ 'navigation.taxonomy' | translate }}</summary>
+              <ul>
+                <li><a [routerLink]="['/taxon/browse'] | localize">{{ 'taxonomy.browseSpeciesPage' | translate }}</a></li>
+                <li><a [routerLink]="['/taxon/list'] | localize" [queryParams]="{ finnish: true }">{{
+                    'taxonomy.speciesPage' | translate }}</a></li>
+                <li><a [routerLink]="['/taxon/MX.37600/taxonomy'] | localize" [queryParams]="{ showTree: true }">{{
+                    'taxonomy.taxonPage' | translate }}</a></li>
+                <li *lajiForTypes="['dev']"><a [routerLink]="['/trait-db'] | localize">{{ 'taxonomy.traitDb' | translate
+                    }}</a></li>
+              </ul>
+            </details>
+          </li>
+          <li><a [routerLink]="['/observation'] | localize">{{ 'navigation.observation' | translate }}</a></li>
+          <li><a [routerLink]="['/save-observations'] | localize">{{ 'navigation.saveObservations' | translate }}</a></li>
+          <li><a [routerLink]="['/vihko'] | localize">{{ 'navigation.vihko' | translate }}</a></li>
+          <li>
+            <details>
+              <summary>{{ 'navigation.more' | translate }}</summary>
+              <ul>
+                <li><a [href]="'infoLinks.base' | translate" target="_blank" rel="noopener">{{ 'navigation.more.help' |
+                    translate }}</a></li>
+                <li><a [routerLink]="['/theme'] | localize">{{ 'navigation.more.services' | translate }}</a></li>
+                <li><a href="http://foorumi.laji.fi/" target="_blank" rel="noopener">{{ 'navigation.more.forum' |
+                    translate }}</a></li>
+                <li><laji-feedback></laji-feedback></li>
+              </ul>
+            </details>
+          </li>
+        </ng-container>
+      </ul>
+      <div class="user-menu">
+        <li class="languages">
+          @if (translate.getCurrentLang() !== 'fi') {
+          <a rel="alternate" hreflang="fi" [routerLink]="[] | localize:'fi'" queryParamsHandling="preserve">Suomeksi</a>
+          }
+          @if (translate.getCurrentLang() !== 'sv') {
+          <a rel="alternate" hreflang="sv" [routerLink]="[] | localize:'sv'" queryParamsHandling="preserve">På svenska</a>
+          }
+          @if (translate.getCurrentLang() !== 'en') {
+          <a rel="alternate" hreflang="en" [routerLink]="[] | localize:'en'" queryParamsHandling="preserve">In English</a>
+          }
         </li>
-        <li><a [routerLink]="['/observation'] | localize">{{ 'navigation.observation' | translate }}</a></li>
-        <li><a [routerLink]="['/save-observations'] | localize">{{ 'navigation.saveObservations' | translate }}</a></li>
-        <li><a [routerLink]="['/vihko'] | localize">{{ 'navigation.vihko' | translate }}</a></li>
-        <li>
-          <details>
-            <summary>{{ 'navigation.more' | translate }}</summary>
-            <ul>
-              <li><a [href]="'infoLinks.base' | translate" target="_blank" rel="noopener">{{ 'navigation.more.help' |
-                  translate }}</a></li>
-              <li><a [routerLink]="['/theme'] | localize">{{ 'navigation.more.services' | translate }}</a></li>
-              <li><a href="http://foorumi.laji.fi/" target="_blank" rel="noopener">{{ 'navigation.more.forum' |
-                  translate }}</a></li>
-              <li><laji-feedback></laji-feedback></li>
-            </ul>
-          </details>
-        </li>
-      </ng-container>
-    </ul>
-    <div class="user-menu">
-      <li class="languages">
-        @if (translate.getCurrentLang() !== 'fi') {
-        <a rel="alternate" hreflang="fi" [routerLink]="[] | localize:'fi'" queryParamsHandling="preserve">Suomeksi</a>
-        }
-        @if (translate.getCurrentLang() !== 'sv') {
-        <a rel="alternate" hreflang="sv" [routerLink]="[] | localize:'sv'" queryParamsHandling="preserve">På svenska</a>
-        }
-        @if (translate.getCurrentLang() !== 'en') {
-        <a rel="alternate" hreflang="en" [routerLink]="[] | localize:'en'" queryParamsHandling="preserve">In English</a>
-        }
-      </li>
-      <hr>
-      <div class="user-links" *lajiBrowserOnly>
-        @if (userService.isLoggedIn$ | async) {
-        <a [routerLink]="['/user'] | localize">{{ 'navigation.user.profile' | translate }}</a>
-        <a [routerLink]="['/user/logout'] | localize">{{ 'navigation.user.logout' | translate }}</a>
-        } @else {
-        <a href="#login" (click)="doLogin($event)">{{ 'navigation.user.login' | translate }}</a>
-        }
+        <hr>
+        <div class="user-links" *lajiBrowserOnly>
+          @if (userService.isLoggedIn$ | async) {
+          <a [routerLink]="['/user'] | localize">{{ 'navigation.user.profile' | translate }}</a>
+          <a [routerLink]="['/user/logout'] | localize">{{ 'navigation.user.logout' | translate }}</a>
+          } @else {
+          <a href="#login" (click)="doLogin($event)">{{ 'navigation.user.login' | translate }}</a>
+          }
+        </div>
       </div>
     </div>
-  </div>
   }
 </nav>
