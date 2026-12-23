@@ -135,6 +135,26 @@
   width: 80vw;
 }
 
+.social-links {
+  justify-content: center;
+  display: flex;
+  gap: $sp-4;
+  margin-bottom: $sp-4;
+}
+
+.social-link svg {
+  height: 26px;
+  width: 26px;
+  path {
+    fill: $neutral-7;
+  }
+}
+
+.x-icon svg {
+  transform: scale(0.9);
+  transform-origin: center;
+}
+
 .languages {
   list-style: none;
   padding: 0;

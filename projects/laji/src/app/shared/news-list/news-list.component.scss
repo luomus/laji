@@ -33,3 +33,8 @@ h3 {
     fill: $neutral-7;
   }
 }
+
+.x-icon svg {
+  transform: scale(0.9);
+  transform-origin: center;
+}
