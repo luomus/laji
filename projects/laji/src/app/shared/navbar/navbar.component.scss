@@ -110,6 +110,10 @@ $text-color: $primary-2;
   font-weight: 500;
 }
 
+.navbar-collapse a[luDropdownToggle] {
+  user-select: none;
+}
+
 .navbar-link, .navbar-profile .language-toggle {
   color: $text-color;
   background: none;
