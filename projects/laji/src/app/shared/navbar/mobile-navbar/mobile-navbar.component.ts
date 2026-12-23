@@ -14,6 +14,7 @@ import { environment } from '../../../../environments/environment';
 export class MobileNavbarComponent implements OnInit, AfterViewInit, OnDestroy {
   collapse = false;
   devRibbon = false;
+  readonly languageNavigationInfo = {};
   private unsubscribe$ = new Subject<void>();
   private originalBodyOverflow = '';
 
@@ -30,7 +31,10 @@ export class MobileNavbarComponent implements OnInit, AfterViewInit, OnDestroy {
 
   ngOnInit() {
     this.router.events.pipe(takeUntil(this.unsubscribe$)).subscribe((event) => {
-      if (event instanceof NavigationStart || event instanceof NavigationSkipped) {
+      if (
+        (event instanceof NavigationStart || event instanceof NavigationSkipped)
+        && this.router.currentNavigation()?.extras.info !== this.languageNavigationInfo
+      ) {
         this.closeMenu();
       }
     });

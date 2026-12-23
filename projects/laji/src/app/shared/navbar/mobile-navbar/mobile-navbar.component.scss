@@ -49,7 +49,7 @@
   max-height: calc(100dvh - 60px);
 }
 
-.menu-toggle {
+.menu-button {
   margin: 8px 15px;
   padding: 8px 10px;
   border: 1px solid $primary-3;
@@ -67,6 +67,12 @@
   &+& {
     margin-top: 4px;
   }
+}
+
+.close-button {
+  margin-top: 10px;
+  margin-left: 16px;
+  margin-right: 16px;
 }
 
 .overlay {

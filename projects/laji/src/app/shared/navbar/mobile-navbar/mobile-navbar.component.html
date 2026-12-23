@@ -13,13 +13,22 @@
         <span *lajiForTypes="['iucn']">{{ 'iucn.title' | translate }}</span>
       </a>
     }
-    <button type="button" class="menu-toggle" (click)="onCollapse()" [attr.aria-expanded]="collapse"
-      aria-controls="mobile-navbar-links">
-      <span class="sr-only">{{ (collapse ? 'close' : 'navigation.menu') | translate }}</span>
-      <span class="icon-bar"></span>
-      <span class="icon-bar"></span>
-      <span class="icon-bar"></span>
-    </button>
+    @if (collapse) {
+      <lu-button-round class="close-button" (click)="onCollapse()" role="neutral" tabindex="0"
+        [attr.role]="'button'" [attr.aria-expanded]="collapse" aria-controls="mobile-navbar-links"
+        (keyup.enter)="onCollapse()" (keyup.space)="onCollapse()" (keydown.space)="$event.preventDefault()">
+        <span class="sr-only">{{ 'close' | translate }}</span>
+        <lu-icon type="close"></lu-icon>
+      </lu-button-round>
+    } @else {
+      <button type="button" class="menu-button" (click)="onCollapse()" [attr.aria-expanded]="collapse"
+        aria-controls="mobile-navbar-links">
+        <span class="sr-only">{{ 'navigation.menu' | translate }}</span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+    }
   </div>
 
   @if (collapse) {
@@ -67,13 +76,13 @@
       <div class="user-menu">
         <ul class="languages">
           @if (translate.getCurrentLang() !== 'fi') {
-            <li><a rel="alternate" hreflang="fi" [routerLink]="[] | localize:'fi'" queryParamsHandling="preserve">Suomeksi</a></li>
+            <li><a rel="alternate" hreflang="fi" [routerLink]="[] | localize:'fi'" [info]="languageNavigationInfo" queryParamsHandling="preserve">Suomeksi</a></li>
           }
           @if (translate.getCurrentLang() !== 'sv') {
-            <li><a rel="alternate" hreflang="sv" [routerLink]="[] | localize:'sv'" queryParamsHandling="preserve">På svenska</a></li>
+            <li><a rel="alternate" hreflang="sv" [routerLink]="[] | localize:'sv'" [info]="languageNavigationInfo" queryParamsHandling="preserve">På svenska</a></li>
           }
           @if (translate.getCurrentLang() !== 'en') {
-            <li><a rel="alternate" hreflang="en" [routerLink]="[] | localize:'en'" queryParamsHandling="preserve">In English</a></li>
+            <li><a rel="alternate" hreflang="en" [routerLink]="[] | localize:'en'" [info]="languageNavigationInfo" queryParamsHandling="preserve">In English</a></li>
           }
         </ul>
         <hr>
