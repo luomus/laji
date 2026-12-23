@@ -24,14 +24,12 @@ export class NavbarContainerComponent implements OnInit {
   }
 
   updateMobileMode() {
-    const _mobile = this.mobile;
-    if (window.innerWidth < 768) {
-      this.mobile = true;
-    } else {
-      this.mobile = false;
-    }
-    if (_mobile !== this.mobile) {
-      this.cd.detectChanges();
+    const mobile = window.innerWidth < 768;
+    if (this.mobile !== mobile) {
+      this.zone.run(() => {
+        this.mobile = mobile;
+        this.cd.detectChanges();
+      });
     }
   }
 }
