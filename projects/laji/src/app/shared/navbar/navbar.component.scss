@@ -1,6 +1,5 @@
 @use 'sass:color';
 @use 'vars' as *;
-@use '../../../styles/variables' as *;
 
 $bg: $primary-6;
 $hover: color.adjust($primary-6, $lightness: 5%);
@@ -63,13 +62,22 @@ $text-color: $primary-2;
   float: left;
 }
 
+:host(laji-navbar) .navbar .navbar-nav > li > a {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+:host(laji-navbar) .user .name {
+  display: inline-block;
+  max-width: 80px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
 .navbar-inverse .navbar-nav > li > a:hover,
 .navbar-inverse .navbar-nav > li.open > a,
 .navbar-inverse .navbar-brand:hover {
-  background-color: $hover;
-}
-
-.navbar-inverse .navbar-toggle:focus, .navbar-inverse .navbar-toggle:hover {
   background-color: $hover;
 }
 
@@ -153,8 +161,6 @@ $text-color: $primary-2;
 .red-theme.navbar-inverse .navbar-nav > li > a:hover,
 .red-theme.navbar-inverse .navbar-nav > li.open > a,
 .red-theme.navbar-inverse .navbar-brand:hover,
-.red-theme.navbar-inverse .navbar-toggle:focus,
-.red-theme.navbar-inverse .navbar-toggle:hover,
 .red-theme.navbar-inverse .navbar-nav > .active > a,
 .red-theme.navbar-inverse .navbar-nav > .active > a:focus,
 .red-theme.navbar-inverse .navbar-nav > .active > a:hover {
@@ -163,9 +169,6 @@ $text-color: $primary-2;
 }
 
 .red-theme.navbar,
-.red-theme.navbar-inverse .navbar-toggle:focus,
-.red-theme.navbar-inverse .navbar-toggle:hover,
-.red-theme .navbar-toggle,
 .red-theme .navbar-collapse .active a,
 .red-theme.navbar-inverse .navbar-collapse,
 .red-theme.navbar-inverse .navbar-form,
@@ -177,78 +180,20 @@ $text-color: $primary-2;
   box-shadow: 0 2px 4px rgba(0,0,0,.15);
 }
 
-.red-theme.navbar .navbar-toggle {
-  border-color: $neutral-5;
-  .icon-bar {
-    background-color: $neutral-6;
-  }
-}
-
 .navbar-collapse .lu-dropdown a {
   color: $neutral-8;
-  @media only screen and (max-width: 900px) {
-    color: $neutral-1;
-  }
 }
 
-@media only screen and (max-width: 900px) {
-  .navbar-collapse .lu-dropdown.user-dropdown, .navbar-collapse .lu-dropdown.lang-dropdown {
-    background-color: $primary-6;
-    position: relative;
-  }
-}
-
-@media only screen and (max-width: 900px) {
-  .red-theme.navbar .navbar-collapse {
-    .lu-dropdown a {
-      color: $neutral-6;
-    }
-    .divider {
-      background-color: $neutral-4 !important;
-    }
-  }
-}
-
-:host ::ng-deep .red-theme.navbar .navbar-collapse laji-notifications header > a {
-  @media only screen and (max-width: 900px) {
-    color: $neutral-6;
-  }
-}
-
-
-@media only screen and (max-width: 900px) {
-  .navbar-nav > li{
-    & > .lu-dropdown {
-      position: static;
-      float: none;
-      width: 100%;
-      margin-top: 0;
-      border: 0;
-      box-shadow: none;
-      & > li > a:hover {
-        background-color: color.adjust($color-main, $lightness: -10%);
-      }
-    }
+@media only screen and (min-width : 900px) {
+  :host(laji-navbar) .navbar .navbar-nav > li > a {
+    padding-left: 15px;
+    padding-right: 15px;
   }
 
-  .navbar-inverse .lu-dropdown li[role="menuitem"]:hover {
-    background-color: #dfdfdf;
+  :host(laji-navbar) .user .name {
+    max-width: 150px;
   }
 
-  .navbar-inverse .lu-dropdown {
-    background-color: #f5f5f5;
-  }
-
-  .link.user .name {
-    display: inline !important;
-  }
-
-  .divider {
-    background-color: $primary-4 !important;
-  }
-}
-
-@media only screen and (min-width : 1200px) {
   .search {
     max-width: 200px;
   }
@@ -277,15 +222,6 @@ $text-color: $primary-2;
     padding: 3px 20px;
     &:hover {
       background-color: $neutral-3;
-    }
-  }
-}
-
-@media only screen and (max-width: 900px) {
-  :host ::ng-deep .navbar-collapse .feedback laji-feedback a {
-    color: $primary-1;
-    &:hover {
-      background-color: $primary-6;
     }
   }
 }

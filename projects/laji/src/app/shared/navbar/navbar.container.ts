@@ -24,7 +24,7 @@ export class NavbarContainerComponent implements OnInit {
   }
 
   updateMobileMode() {
-    const mobile = window.innerWidth < 768;
+    const mobile = window.innerWidth < 900;
     if (this.mobile !== mobile) {
       this.zone.run(() => {
         this.mobile = mobile;

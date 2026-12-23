@@ -1,9 +1,8 @@
-import { debounceTime, distinctUntilChanged, filter, switchMap, takeUntil } from 'rxjs';
+import { filter, switchMap, takeUntil } from 'rxjs';
 import {
-  AfterViewInit,
   ChangeDetectionStrategy,
   ChangeDetectorRef,
-  Component, ElementRef, HostListener, NgZone,
+  Component, NgZone,
   OnDestroy,
   OnInit,
 } from '@angular/core';
@@ -11,7 +10,7 @@ import { UserService } from '../service/user.service';
 import { NavigationEnd, Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import { TranslateService } from '@ngx-translate/core';
-import { timer, Subject, Observable, fromEvent } from 'rxjs';
+import { timer, Subject, Observable } from 'rxjs';
 import { Global } from '../../../environments/global';
 import { NotificationsFacade } from './notifications/notifications.facade';
 import { BrowserService } from '../service/browser.service';
@@ -25,11 +24,9 @@ import { PlatformService } from '../../root/platform.service';
     providers: [NotificationsFacade],
     standalone: false
 })
-export class NavbarComponent implements AfterViewInit, OnInit, OnDestroy {
+export class NavbarComponent implements OnInit, OnDestroy {
   unsubscribe$ = new Subject<void>();
 
-  mobile = false;
-  openMenu = false;
   redTheme = false;
   devRibbon = false;
   showSearch = false;
@@ -40,7 +37,6 @@ export class NavbarComponent implements AfterViewInit, OnInit, OnDestroy {
   notificationsTotal$!: Observable<number>;
 
   constructor(
-    private cdr: ChangeDetectorRef,
     private platformService: PlatformService,
     public userService: UserService,
     private router: Router,
@@ -48,20 +44,12 @@ export class NavbarComponent implements AfterViewInit, OnInit, OnDestroy {
     public translate: TranslateService,
     private notificationsFacade: NotificationsFacade,
     private browserService: BrowserService,
-    private ngZone: NgZone,
-    private elementRef: ElementRef
+    private ngZone: NgZone
   ) {
     this.navId = environment.type + '-nav';
     this.devRibbon = environment.displayDevRibbon || environment.production === false;
     this.redTheme = environment.type === Global.type.vir || environment.type === Global.type.iucn;
     this.containerClass = environment.type === Global.type.iucn ? 'container' : 'container-fluid';
-  }
-
-  @HostListener('document:click', ['$event'])
-  click(event: any) {
-    if (this.openMenu && !this.elementRef.nativeElement.contains(event.target)) {
-      this.toggleMenu();
-    }
   }
 
   ngOnInit() {
@@ -70,7 +58,6 @@ export class NavbarComponent implements AfterViewInit, OnInit, OnDestroy {
     }
     this.router.events.pipe(takeUntil(this.unsubscribe$)).subscribe((event) => {
       if (event instanceof NavigationEnd) {
-        this.closeMenu();
         this.changeDetector.markForCheck();
       }
     });
@@ -92,22 +79,6 @@ export class NavbarComponent implements AfterViewInit, OnInit, OnDestroy {
     });
   }
 
-  ngAfterViewInit() {
-    this.checkScreenWidth();
-    this.cdr.detectChanges();
-    fromEvent(this.platformService.window, 'resize').pipe(
-      debounceTime(500),
-      distinctUntilChanged(),
-      takeUntil(this.unsubscribe$)
-    ).subscribe(this.checkScreenWidth.bind(this));
-  }
-
-  checkScreenWidth(event?: any) {
-    const isMobile = this.platformService.window.innerWidth < 900;
-    this.mobile = isMobile;
-    this.cdr.detectChanges();
-  }
-
   ngOnDestroy() {
     this.unsubscribe$.next();
     this.unsubscribe$.complete();
@@ -117,23 +88,8 @@ export class NavbarComponent implements AfterViewInit, OnInit, OnDestroy {
     this.changeDetector.markForCheck();
   }
 
-  toggleMenu() {
-    this.openMenu = !this.openMenu;
-  }
-
-  closeMenu() {
-    this.openMenu = false;
-  }
-
-  scroll(target: HTMLElement) {
-    if (this.mobile) {
-      target.scrollIntoView({behavior: 'smooth'});
-    }
-  }
-
   doLogin(event: Event) {
     event.preventDefault();
     this.userService.redirectToLogin();
-    this.closeMenu();
   }
 }
